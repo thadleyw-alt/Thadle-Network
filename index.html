@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Thadle • Elite AI & Private Sensations</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700;1,900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root { 
+            --gold: #C5A059; 
+            --gold-light: #F1D38A;
+            --gold-dark: #B38B40;
+            --dark: #050505; 
+            --glass: rgba(255, 255, 255, 0.03); 
+        }
+
+```
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body { 
+        background: radial-gradient(ellipse at top, rgba(197, 160, 89, 0.05) 0%, var(--dark) 50%);
+        color: #fff; 
+        font-family: 'Inter', sans-serif; 
+        overflow-x: hidden; 
+        -webkit-font-smoothing: antialiased;
+        position: relative;
+    }
+    
+    body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: 
+            radial-gradient(circle at 20% 30%, rgba(197, 160, 89, 0.03) 0%, transparent 50%),
+            radial-gradient(circle at 80% 70%, rgba(197, 160, 89, 0.02) 0%, transparent 50%);
+        pointer-events: none;
+        z-index: 0;
+    }
+    
+    .exotic-font { font-family: 'Playfair Display', serif; }
+    
+    .gold-gradient {
+        background: linear-gradient(135deg, #C5A059 0%, #F1D38A 50%, #B38B40 100%);
+        -webkit-background-clip: text; 
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .glass {
+        background: var(--glass); 
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.08); 
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .glass::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+        transition: left 0.7s ease;
+    }
+    
+    .glass:hover::before {
+        left: 100%;
+    }
+    
+    .glass:hover { 
+        transform: translateY(-12px) scale(1.02); 
+        border-color: rgba(197, 160, 89, 0.4); 
+        box-shadow: 0 30px 60px rgba(197, 160, 89, 0.2), 0 0 100px rgba(197, 160, 89, 0.1);
+    }
+
+    .btn-gold {
+        background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+        color: #000; 
+        font-weight: 700; 
+        text-transform: uppercase;
+        letter-spacing: 2px; 
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        border: none;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .btn-gold::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        transition: width 0.6s ease, height 0.6s ease;
+    }
+    
+    .btn-gold:hover::before {
+        width: 300px;
+        height: 300px;
+    }
+    
+    .btn-gold:hover { 
+        background: linear-gradient(135deg, var(--gold-light) 0%, #FFF 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 15px 40px rgba(197, 160, 89, 0.4);
+    }
+    
+    .btn-gold:active {
+        transform: translateY(0);
+    }
+
+    .live-pulse {
+        height: 10px; 
+        width: 10px; 
+        background: #ff4b4b; 
+        border-radius: 50%;
+        display: inline-block; 
+        margin-right: 8px; 
+        animation: pulse 2s infinite;
+        box-shadow: 0 0 10px rgba(255, 75, 75, 0.5);
+    }
+    
+    @keyframes pulse { 
+        0% { box-shadow: 0 0 0 0 rgba(255, 75, 75, 0.7); } 
+        70% { box-shadow: 0 0 0 15px rgba(255, 75, 75, 0); } 
+        100% { box-shadow: 0 0 0 0 rgba(255, 75, 75, 0); } 
+    }
+
+    .fade-in {
+        animation: fadeIn 0.8s ease-out forwards;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .pre-load-hide { opacity: 0; visibility: hidden; }
+    
+    #mobile-sidebar { 
+        transition: transform 0.6s cubic-bezier(0.77, 0, 0.175, 1); 
+        transform: translateX(-100%); 
+    }
+    
+    .mobile-menu-open { transform: translateX(0) !important; }
+    
+    .sr-only {
+        position: absolute; width: 1px; height: 1px; padding: 0;
+        margin: -1px; overflow: hidden; clip: rect(0,0,0,0);
+        white-space: nowrap; border-width: 0;
+    }
+    
+    .highlight { color: rgba(255, 255, 255, 0.6); }
+    .emphasis { color: rgba(197, 160, 89, 0.7); font-weight: 500; }
+    
+    .floating {
+        animation: floating 6s ease-in-out infinite;
+    }
+    
+    @keyframes floating {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+    }
+    
+    nav {
+        transition: all 0.3s ease;
+    }
+    
+    .nav-scrolled {
+        background: rgba(0, 0, 0, 0.95) !important;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    
+    .elite-badge {
+        background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        color: #000;
+        animation: glow 2s ease-in-out infinite;
+    }
+    
+    @keyframes glow {
+        0%, 100% { box-shadow: 0 0 15px rgba(197, 160, 89, 0.5); }
+        50% { box-shadow: 0 0 25px rgba(197, 160, 89, 0.8); }
+    }
+    
+    input:focus {
+        transform: scale(1.02);
+    }
+    
+    ::placeholder {
+        color: rgba(255, 255, 255, 0.3);
+    }
+    
+    .card-spotlight {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        opacity: 0;
+        background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(197, 160, 89, 0.1) 0%, transparent 50%);
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+    }
+    
+    .glass:hover .card-spotlight {
+        opacity: 1;
+    }
+    
+    @media (max-width: 768px) {
+        .exotic-font { font-size: 3rem !important; }
+    }
+</style>
+```
+
+</head>
+<body>
+
+<div id="age-gate" class="fixed inset-0 z-[100] bg-black flex items-center justify-center p-6 text-center">
+    <div class="glass max-w-lg w-full p-12 rounded-[3rem] border-gold/30 fade-in">
+        <div class="floating">
+            <h1 class="exotic-font text-7xl gold-gradient italic mb-4">Thadle</h1>
+        </div>
+        <p class="text-white/40 tracking-[0.4em] text-[10px] mb-12 uppercase font-black">Private 18+ Access Only</p>
+        <button onclick="unlockVault()" class="btn-gold w-full py-6 rounded-full text-xs relative z-10">
+            <span class="relative z-10">Unlock Vault</span>
+        </button>
+    </div>
+</div>
+
+<div id="main-ui" class="pre-load-hide">
+    <nav id="main-nav" class="fixed top-0 w-full z-50 px-8 py-6 flex justify-between items-center bg-black/60 backdrop-blur-xl border-b border-white/5">
+        <div class="exotic-font text-3xl font-bold italic gold-gradient cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">Thadle</div>
+        <div class="flex items-center gap-8">
+            <button id="nav-member-btn" onclick="toggleLogin()" class="hidden md:block text-[10px] uppercase tracking-widest text-white/40 hover:text-gold transition-all duration-300">Member Login</button>
+            <button onclick="toggleMenu()" class="text-gray-400 p-2 hover:text-gold transition-all duration-300" aria-label="Menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16m-7 6h7" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+        </div>
+    </nav>
+
+```
+<header class="min-h-screen flex flex-col justify-center items-center text-center px-6 pt-20 relative z-10">
+    <div class="fade-in">
+        <h2 class="exotic-font text-7xl md:text-[9rem] mb-10 italic leading-tight tracking-tighter">
+            Pure <br><span class="gold-gradient">Sensation</span>
+        </h2>
+        <p class="text-white/50 text-sm md:text-base mb-12 max-w-2xl mx-auto leading-relaxed">
+            Experience the pinnacle of digital intimacy with AI-powered companions and exclusive live performances
+        </p>
+        <a href="#vault-section" class="btn-gold px-16 py-6 rounded-full text-xs inline-block relative z-10">
+            <span class="relative z-10">Access The Vaults</span>
+        </a>
+    </div>
+</header>
+
+<main id="vault-section" class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pb-32 relative z-10"></main>
+
+<footer class="py-20 text-center border-t border-white/5 bg-black/40 px-6 relative z-10">
+    <p class="text-[9px] text-white/30 tracking-[0.3em] uppercase mb-4">© 2026 Thadle Elite Nexus</p>
+    <div class="flex flex-wrap justify-center gap-6 text-[9px] text-white/40 uppercase tracking-widest mb-8">
+        <a href="#" class="hover:text-gold transition-all duration-300">Privacy</a>
+        <a href="#" class="hover:text-gold transition-all duration-300">Terms</a>
+        <a href="mailto:admin@thadle.com" class="hover:text-gold transition-all duration-300">Contact Human Admin</a>
+    </div>
+    <p class="text-[9px] text-white/20 max-w-3xl mx-auto leading-relaxed">
+        <span class="highlight">2026 AI ACT COMPLIANCE: Services marked "AI" utilize synthetic persona technology</span>. 
+        <span class="emphasis">Users have the right to human intervention</span>. No adult media is hosted directly on this domain.
+    </p>
+</footer>
+```
+
+</div>
+
+<aside id="mobile-sidebar" class="fixed inset-0 z-[60] bg-black/98 backdrop-blur-3xl flex flex-col items-center justify-center gap-10 text-xl font-light uppercase tracking-widest">
+    <button onclick="toggleMenu()" class="absolute top-10 right-10 text-white/40 text-sm hover:text-gold transition-all duration-300">CLOSE &times;</button>
+    <a href="#vault-section" onclick="toggleMenu()" class="hover:text-gold transition-all duration-300">Vaults</a>
+    <a href="#" onclick="toggleMenu()" class="gold-gradient font-bold italic">Join Inner Circle</a>
+    <a href="#" onclick="toggleMenu()" class="text-white/40 text-sm hover:text-gold transition-all duration-300">Member Login</a>
+</aside>
+
+<div id="login-modal" class="fixed inset-0 z-[200] hidden items-center justify-center bg-black/90 backdrop-blur-xl p-6">
+    <div class="glass max-w-md w-full p-10 rounded-[2.5rem] border-gold/30 text-center">
+        <h3 class="exotic-font text-4xl gold-gradient mb-8 italic">Inner Circle</h3>
+        <p class="text-white/40 text-xs mb-8 leading-relaxed">Enter your email to unlock exclusive platinum access and private vault privileges</p>
+        <label for="member-email" class="sr-only">Email Address</label>
+        <input 
+            id="member-email"
+            type="email" 
+            placeholder="Email Address" 
+            class="w-full bg-white/5 border border-white/10 p-5 rounded-2xl mb-4 text-sm focus:border-gold outline-none transition-all duration-300"
+            required
+        >
+        <button onclick="simulateLogin()" class="btn-gold w-full py-5 rounded-2xl text-xs mb-6 relative z-10">
+            <span class="relative z-10">Enter The Nexus</span>
+        </button>
+        <button onclick="toggleLogin()" class="text-white/30 text-[10px] uppercase tracking-widest hover:text-white/50 transition-all duration-300">Back to Gallery</button>
+    </div>
+</div>
+
+<script>
+    const vaults = [
+        { id: 'ai', title: 'AI Companion', desc: 'Flagship synthetic persona intimacy with advanced conversational AI and personalized experiences.', btn: 'Launch AI', link: 'https://candy.ai/?via=thadle' },
+        { id: 'live', title: 'Live Floor', desc: 'Real-time performance streams with exclusive access to premium entertainers worldwide.', btn: 'Watch Live', link: 'https://stripchat.com/thadle_promo' },
+        { id: 'creators', title: 'The Black Book', desc: 'Curated list of verified elite creators offering bespoke content and experiences.', btn: 'View List', link: 'https://fancentro.com/thadle_list' }
+    ];
+
+    function unlockVault() {
+        localStorage.setItem('thadle_verified', 'true');
+        const ageGate = document.getElementById('age-gate');
+        ageGate.style.transition = 'opacity 0.8s ease';
+        ageGate.style.opacity = '0';
+        
+        setTimeout(() => {
+            ageGate.remove();
+            const mainUI = document.getElementById('main-ui');
+            mainUI.classList.remove('pre-load-hide');
+            mainUI.style.transition = 'opacity 0.8s ease';
+            mainUI.style.opacity = '1';
+            loadVaults();
+        }, 800);
+    }
+
+    function loadVaults() {
+        const container = document.getElementById('vault-section');
+        container.innerHTML = '';
+        
+        const isMember = localStorage.getItem('thadle_member') === 'true';
+        let currentVaults = [...vaults];
+
+        if (isMember) {
+            currentVaults.push({
+                id: 'platinum', 
+                title: 'Platinum Nexus', 
+                desc: 'Private unlisted links, elite priority rewards, and exclusive concierge services for our most distinguished members.', 
+                btn: 'Enter Private Vault', 
+                link: 'https://candy.ai/?via=thadle', 
+                isElite: true
+            });
+        }
+
+        currentVaults.forEach((v, i) => {
+            const card = document.createElement('article');
+            card.className = 'glass p-10 rounded-[3rem] flex flex-col justify-between min-h-[420px] fade-in';
+            card.style.animationDelay = `${i * 150}ms`;
+            
+            const seekers = Math.floor(Math.random() * 200 + 80);
+            
+            card.innerHTML = `
+                <div class="card-spotlight"></div>
+                <div class="relative z-10">
+                    ${v.isElite ? '<p class="elite-badge inline-block mb-4">ELITE MEMBERSHIP ACTIVE</p>' : ''}
+                    <h3 class="exotic-font text-4xl mb-6 italic ${v.isElite || v.id === 'live' ? 'gold-gradient' : ''}">${v.title}</h3>
+                    <p class="text-white/50 text-sm leading-relaxed mb-6">${v.desc}</p>
+                    <div class="flex items-center text-[10px] text-white/30 uppercase tracking-widest">
+                        <span class="live-pulse"></span> ${seekers} active now
+                    </div>
+                </div>
+                <button class="btn-gold py-5 rounded-2xl text-[10px] mt-10 relative z-10">
+                    <span class="relative z-10">${v.btn}</span>
+                </button>
+            `;
+            
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width) * 100;
+                const y = ((e.clientY - rect.top) / rect.height) * 100;
+                card.style.setProperty('--mouse-x', `${x}%`);
+                card.style.setProperty('--mouse-y', `${y}%`);
+            });
+            
+            card.querySelector('button').onclick = () => {
+                const link = document.createElement('a');
+                link.href = v.link;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                link.click();
+            };
+            
+            container.appendChild(card);
+        });
+    }
+
+    function toggleLogin() {
+        const modal = document.getElementById('login-modal');
+        modal.classList.toggle('hidden');
+        modal.classList.toggle('flex');
+    }
+
+    function simulateLogin() {
+        const emailInput = document.getElementById('member-email');
+        
+        if (!emailInput.value || !emailInput.validity.valid) {
+            alert('Please enter a valid email address.');
+            return;
+        }
+        
+        localStorage.setItem('thadle_member', 'true');
+        toggleLogin();
+        loadVaults();
+        const memberBtn = document.getElementById('nav-member-btn');
+        memberBtn.innerHTML = '<span class="elite-badge">PLATINUM MEMBER</span>';
+        
+        setTimeout(() => {
+            alert('✨ Welcome to the Inner Circle\n\nPlatinum Nexus Unlocked\nExclusive vault access granted');
+        }, 300);
+    }
+
+    function toggleMenu() {
+        document.getElementById('mobile-sidebar').classList.toggle('mobile-menu-open');
+    }
+
+    window.addEventListener('scroll', () => {
+        const nav = document.getElementById('main-nav');
+        if (window.scrollY > 100) {
+            nav.classList.add('nav-scrolled');
+        } else {
+            nav.classList.remove('nav-scrolled');
+        }
+    });
+
+    if (localStorage.getItem('thadle_verified') === 'true') {
+        unlockVault();
+    }
+    if (localStorage.getItem('thadle_member') === 'true') {
+        document.getElementById('nav-member-btn').innerHTML = '<span class="elite-badge">PLATINUM MEMBER</span>';
+    }
+    
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
